@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-900: #0D2818;
+  --color-forest-800: #122E1F;
+  --color-forest-700: #1A3D28;
+  --color-forest-600: #245035;
+  --color-forest-500: #2E6342;
+  --color-forest-50: #E8F5E9;
+  --color-lime: #A8E63D;
+  --color-lime-glow: rgba(168,230,61,0.15);
+  --color-green-mid: #4CAF50;
+  --color-cream: #F5F5F0;
+  --color-cream-warm: #EDEDE6;
+  --color-carbon: #0A0A0A;
+  --color-carbon-light: #111111;
+  --color-carbon-mid: #1C1C1C;
+  --color-expense: #F87171;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-forest-900);
+  color: var(--color-cream);
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+body.light { background: var(--color-cream); color: var(--color-forest-900); }
+
+::selection { background: var(--color-lime); color: var(--color-forest-900); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--color-forest-600); border-radius: 4px; }
+
+/* ─── Typography ─── */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.t-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─── Layout ─── */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+@media (min-width: 640px) { .wrap { padding: 0 2rem; } }
+
+/* ─── Buttons ─── */
+.btn-lime {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 0.9375rem;
+  background: var(--color-lime);
+  color: var(--color-forest-900);
+  border: none; border-radius: 100px;
+  padding: 0.875rem 2rem;
+  cursor: pointer; text-decoration: none;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s cubic-bezier(.22,1,.36,1);
+}
+.btn-lime:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 28px rgba(168,230,61,0.3); }
+.btn-lime:active { transform: scale(0.97); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 0.9375rem;
+  background: transparent;
+  border: 1.5px solid rgba(245,245,240,0.15);
+  color: rgba(245,245,240,0.65);
+  border-radius: 100px;
+  padding: 0.875rem 1.75rem;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.25s cubic-bezier(.22,1,.36,1);
+}
+.btn-outline:hover { border-color: var(--color-lime); color: var(--color-lime); transform: translateY(-1px); }
+
+body.light .btn-outline { border-color: rgba(13,40,24,0.15); color: rgba(13,40,24,0.6); }
+body.light .btn-outline:hover { border-color: var(--color-green-mid); color: var(--color-forest-900); }
+
+/* ─── Cards ─── */
+.card-dark {
+  background: rgba(26,61,40,0.35);
+  border: 1px solid rgba(168,230,61,0.08);
+  border-radius: 20px;
+}
+.card-light {
+  background: #fff;
+  border: 1px solid rgba(13,40,24,0.07);
+  border-radius: 20px;
+  box-shadow: 0 2px 20px rgba(13,40,24,0.06);
+}
+
+/* ─── Section spacing ─── */
+.section { padding: clamp(4rem, 8vw, 7rem) 0; }
+
+/* ─── Float animation ─── */
+@keyframes float { 0%,100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* ─── Shimmer on lime ─── */
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+.btn-lime::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3.5s ease infinite;
+}
+
+/* ─── Pulse ring ─── */
+@keyframes ring { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
